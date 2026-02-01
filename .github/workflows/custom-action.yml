@@ -1,0 +1,36 @@
+name: Custom Workflow with Email Step
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:  # Allows manual triggering
+
+jobs:
+  test-and-email:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+        
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+          
+      - name: Run basic tests
+        run: |
+          echo "Running basic checks..."
+          python --version
+          
+      - name: 23f2003833@ds.study.iitm.ac.in - Custom Step
+        run: |
+          echo "This step contains the email address in its name"
+          echo "Current date: $(date)"
+          echo "Repository: ${{ github.repository }}"
+          
+      - name: Final validation
+        run: echo "Workflow completed successfully"  
+        
